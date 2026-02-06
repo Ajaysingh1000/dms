@@ -1,0 +1,28 @@
+services:
+  demo_dms_app:
+    build:
+      context: .
+    image: dms-demo:latest
+    container_name: dms-backend
+
+    entrypoint: ["sh", "./.scripts/prod.sh"]
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      GUNICORN_WORKERS: 3
+
+    ports:
+      - "${APP_PORT}:8000"
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    networks:
+      - dms_net
+
+networks:
+  dms_net:
+    external: true

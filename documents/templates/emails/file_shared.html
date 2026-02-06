@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>File Shared</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f6f6f6; padding: 20px;">
+  <table width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+      <td align="center">
+        <table width="600" style="background: #ffffff; padding: 24px; border-radius: 6px;">
+          <tr>
+            <td>
+              <h2 style="color: #333;">A file has been shared with you</h2>
+
+              <p>Hello,</p>
+
+              <p>
+                <strong>{{ file_name }}</strong> has been shared with you.
+              </p>
+
+              <p>
+                <a href="{{ share_link }}"
+                   style="
+                     display: inline-block;
+                     padding: 12px 20px;
+                     background-color: #2563eb;
+                     color: #ffffff;
+                     text-decoration: none;
+                     border-radius: 4px;
+                     margin: 16px 0;
+                   ">
+                  Open File
+                </a>
+              </p>
+
+              <p>
+                <strong>Expires:</strong> {{ expires_text }}
+              </p>
+
+              <p style="font-size: 12px; color: #666;">
+                This link provides read-only access. Do not share it with others.
+              </p>
+
+              <p>
+                Regards,<br/>
+                <strong>DMS Team</strong>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

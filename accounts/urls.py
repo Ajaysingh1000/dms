@@ -1,0 +1,41 @@
+from django.urls import path
+from accounts.api import (
+    CreateUserView,
+    LoginView,
+    SetPasswordView,
+    RoleListCreateView,
+    RoleDetailView,
+    GroupListCreateView,
+    GroupDetailView,
+    GroupMemberView,
+    SourceListCreateView,
+    SourceDetailView,
+    SourceMemberView,
+    SourceMemberUpdateView,
+    SourceTagListCreateView,
+    SourceTagDetailView,
+    UserProfileListView,
+    UserProfileUpdateDestroyView,
+    UsersAPIView,
+)
+
+
+urlpatterns = [
+    path("admin/create-user/", CreateUserView.as_view(), name="create_user"),
+    path("verify/<uuid:token>/", SetPasswordView.as_view(), name="set_password"),
+    path("login/", LoginView.as_view(), name="login"),
+    path("roles/", RoleListCreateView.as_view(), name="role_list_create"),
+    path("roles/<int:pk>/", RoleDetailView.as_view(), name="role_detail"),
+    path("groups/", GroupListCreateView.as_view(), name="group_list_create"),
+    path("groups/<int:pk>/", GroupDetailView.as_view(), name="group_detail"),
+    path("groups/<int:pk>/members/", GroupMemberView.as_view(), name="group_members"),
+    path("sources/", SourceListCreateView.as_view(), name="source_list_create"),
+    path("sources/<int:pk>/", SourceDetailView.as_view(), name="source_detail"),
+    path("sources/<int:pk>/members/", SourceMemberView.as_view(), name="source_members"),
+    path("sources/<int:pk>/members/<int:member_id>/", SourceMemberUpdateView.as_view(), name="source_member_update"),
+    path("source-tags/", SourceTagListCreateView.as_view(), name="source_tag_list_create"),
+    path("source-tags/<int:pk>/", SourceTagDetailView.as_view(), name="source_tag_detail"),
+    path("user-profiles/", UserProfileListView.as_view(), name="user_profile_list"),
+    path("user-profile/<int:user_id>/", UserProfileUpdateDestroyView.as_view(), name="user_profile_update"),
+    path("get-all-users/", UsersAPIView.as_view(), name="users_list"),
+]
